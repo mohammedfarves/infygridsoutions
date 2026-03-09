@@ -17,55 +17,64 @@ const projects = [
     title: "AGS Healthy Foods",
     industry: "Food & Wellness",
     desc: "E-commerce platform for organic health products with integrated payment and delivery tracking.",
-    tech: ["React", "Node.js", "MongoDB", "Stripe"],
+    tech: ["React", "Node.js", "MySQL", "PhonePE"],
     results: "200% increase in online sales within 3 months.",
     slug: "ags-healthy-foods",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+    image: "/projectimg/5.png",
   },
   {
     title: "Sri Krishna Digital World",
     industry: "Retail & Electronics",
-    desc: "Digital storefront with product catalog, online ordering, and inventory management system.",
-    tech: ["Next.js", "PostgreSQL", "AWS"],
-    results: "Streamlined operations and 150+ daily orders processed.",
+    desc: "Digital storefront with product catalog and inventory system.",
+    tech: ["React", "MYSQL", "PhonePe "],
+    results: "150+ daily orders processed.",
     slug: "sri-krishna-digital-world",
-    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=80",
+    image: "/projectimg/1.png",
   },
   {
     title: "BSET Trust Organization",
     industry: "Non-Profit",
-    desc: "Trust management platform with donation tracking, event management, and volunteer coordination.",
+    desc: "Trust management platform with donation tracking and volunteer coordination.",
     tech: ["React", "Firebase", "Tailwind CSS"],
-    results: "3x increase in online donations and volunteer sign-ups.",
+    results: "3x increase in online donations.",
     slug: "bset-trust-organization",
-    image: "https://images.unsplash.com/photo-1531973576160-7125cd663d86?w=800&q=80",
+    image: "/projectimg/13.png",
   },
   {
     title: "Violin Sri Jagan Portfolio",
     industry: "Arts & Entertainment",
-    desc: "Artist portfolio website with media gallery, event bookings, and music streaming integration.",
-    tech: ["React", "Node.js", "AWS S3"],
-    results: "Professional online presence reaching global audience.",
+    desc: "Artist portfolio website with media gallery and event bookings.",
+    tech: ["React", "Node.js", "Mysql"],
+    results: "Global audience reach.",
     slug: "violin-sri-jagan-portfolio",
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80",
+    image: "/projectimg/3.png",
   },
   {
     title: "EBAT AI Drone Technology",
     industry: "Technology & AI",
-    desc: "AI-powered drone management system with real-time monitoring, analytics, and automated reporting.",
+    desc: "AI-powered drone monitoring and analytics system.",
     tech: ["Python", "React", "TensorFlow", "AWS"],
-    results: "Automated 80% of manual drone monitoring tasks.",
+    results: "Automated 80% of manual monitoring.",
     slug: "ebat-ai-drone-technology",
-    image: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=800&q=80",
+    image: "/projectimg/7.png",
   },
   {
-    title: "CyberGuard Security Suite",
+    title: "Lumina Trust",
     industry: "Cybersecurity",
-    desc: "Enterprise security monitoring dashboard with threat detection, incident response, and compliance tracking.",
+    desc: "Security monitoring platform with threat detection and compliance tools.",
     tech: ["React", "Node.js", "Docker", "PostgreSQL"],
-    results: "Real-time threat detection with 99.9% uptime.",
-    slug: "cyberguard-security-suite",
-    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80",
+    results: "99.9% uptime security monitoring.",
+    slug: "lumina-trust",
+    image: "/projectimg/9.png",
+  },
+  {
+    title: "JM Consultancy Service",
+    industry: "Business Consulting",
+    desc: "Professional consultancy website with service showcase and client management.",
+    tech: ["React", "Tailwind", "Node.js"],
+    results: "Improved online client acquisition.",
+    slug: "jm-consultancy-service",
+    image: "/projectimg/11.png",
   },
 ];
 
@@ -74,37 +83,43 @@ const cardStackItems: CardStackItem[] = [
     id: 1,
     title: "AGS Healthy Foods",
     description: "E-commerce platform for organic health products",
-    imageSrc: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+    imageSrc: "/projectimg/5.png",
   },
   {
     id: 2,
     title: "Sri Krishna Digital World",
-    description: "Digital storefront with product catalog & inventory management",
-    imageSrc: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=80",
+    description: "Retail digital storefront system",
+    imageSrc: "/projectimg/1.png",
   },
   {
     id: 3,
     title: "BSET Trust Organization",
-    description: "Trust management platform with donation tracking",
-    imageSrc: "https://images.unsplash.com/photo-1531973576160-7125cd663d86?w=800&q=80",
+    description: "Donation and volunteer management system",
+    imageSrc: "/projectimg/13.png",
   },
   {
     id: 4,
     title: "Violin Sri Jagan Portfolio",
-    description: "Artist portfolio with media gallery & event bookings",
-    imageSrc: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80",
+    description: "Artist portfolio website",
+    imageSrc: "/projectimg/3.png",
   },
   {
     id: 5,
     title: "EBAT AI Drone Technology",
-    description: "AI-powered drone management system",
-    imageSrc: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=800&q=80",
+    description: "AI drone monitoring system",
+    imageSrc: "/projectimg/7.png",
   },
   {
     id: 6,
-    title: "CyberGuard Security Suite",
-    description: "Enterprise security monitoring dashboard",
-    imageSrc: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80",
+    title: "Lumina Trust",
+    description: "Cybersecurity monitoring platform",
+    imageSrc: "/projectimg/9.png",
+  },
+  {
+    id: 7,
+    title: "JM Consultancy Service",
+    description: "Professional consultancy website",
+    imageSrc: "/projectimg/11.png",
   },
 ];
 
@@ -171,11 +186,14 @@ export default function Projects() {
                   <div className="relative overflow-hidden rounded-xl border-[0.75px] bg-background h-full cursor-pointer">
                     <div className="h-48 group relative overflow-hidden bg-muted">
                       <img src={p.image} alt={p.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                      <div className="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
-                        <span className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-medium px-4 py-2 rounded-full text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-300 shadow-lg shadow-primary/20">
-                          View details <ArrowRight className="w-4 h-4" />
-                        </span>
-                      </div>
+                     <div className="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                      <Link
+                        to={`/projects/${p.slug}`}
+                        className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-medium px-4 py-2 rounded-full text-sm translate-y-4 group-hover:translate-y-0 transition-transform duration-300 shadow-lg shadow-primary/20"
+                      >
+                        View details <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
                       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background/90 to-transparent opacity-100 group-hover:opacity-0 transition-opacity duration-300" />
                     </div>
                     <div className="p-6">

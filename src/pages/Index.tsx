@@ -11,10 +11,8 @@ import { WordRotate } from "@/components/ui/word-rotate";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import { LampHero } from "@/components/LampHero";
 import { HeroGeometric } from "@/components/ui/shape-landing-hero";
-import msme from "@/assets/msme.png";
-import lions from "@/assets/lions.png";
-import phonepe from "@/assets/phonepe.png";
-import startuptn from "@/assets/startuptn.png";
+import { Avatar, AvatarImage } from "@/components/ui/avatar";
+
 
 import {
   Globe, Smartphone, Code2, Database, Palette, Search, ArrowRight,
@@ -28,6 +26,33 @@ const fadeUp = {
     transition: { delay: i * 0.1, duration: 0.6, ease: "easeOut" as const }
   }),
 };
+
+const testimonials = [
+  {
+    name: "Arun Prakash",
+    role: "Founder, AGS Healthy Foods",
+    avatar: "/clients/agceo.jpeg",
+    companyLogo: "/clients/AG Healthy Food.png",
+    review:
+      "InfyGrid built our ecommerce website exactly how we wanted. The website is fast and modern.",
+  },
+  {
+    name: "Krishna Kumar",
+    role: "Owner, Sri Krishna Digital World",
+    avatar: "/clients/skimg.jpeg",
+    companyLogo: "/clients/logokrishna.PNG",
+    review:
+      "Our digital store website created by InfyGrid improved our online visibility.",
+  },
+  {
+    name: "Jagan",
+    role: "Professional Violin Artist",
+    avatar: "/clients/violinceo.jpeg",
+    companyLogo: "/clients/sri.png",
+    review:
+      "InfyGrid designed a beautiful portfolio website for me.",
+  },
+];
 
 const services = [
   { icon: Globe, title: "Website Development", desc: "Custom, responsive websites built with latest tech.", path: "/services/website-development" },
@@ -49,12 +74,6 @@ const projects = [
   { title: "CyberGuard Security Suite", industry: "Cybersecurity", desc: "Enterprise security monitoring dashboard." },
 ];
 
-const testimonials = [
-  { name: "Ramesh Kumar", role: "CEO, TechVista Solutions", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face", review: "InfyGrid transformed our online presence completely. The website they built increased our sales by 200%.", companyLogo: msme },
-  { name: "Priya Sharma", role: "Founder, ShopEase", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face", review: "Their mobile app development team delivered an outstanding product that our customers love.", companyLogo: lions },
-  { name: "Arjun Patel", role: "CTO, DataDrive Inc", avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&h=150&fit=crop&crop=face", review: "Professional, innovative, and reliable. InfyGrid is the best tech partner we've ever worked with.", companyLogo: phonepe },
-  { name: "Lakshmi Narayanan", role: "Director, GreenLeaf Enterprises", avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face", review: "The ERP solution they built saved us 40+ hours of manual work every week. Incredible ROI.", companyLogo: startuptn },
-];
 
 const whyChoose = [
   { icon: Zap, title: "Lightning Fast Delivery", desc: "We deliver projects on time without compromising quality.", color: "from-amber-500/20 to-yellow-500/20", iconColor: "text-amber-500" },
@@ -175,60 +194,132 @@ export default function Index() {
           </Link>
         </div>
       </section>
+{/* Trusted Partners */}
+<section className="section-padding relative z-10">
+  <div className="container-max">
 
-      {/* Trusted Partners */}
-      <section className="section-padding relative z-10">
-        <div className="container-max">
-          <motion.div className="text-center mb-10" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <h2 className="text-3xl sm:text-4xl font-heading font-bold mb-4">Our Trusted Partners</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">We collaborate with industry leaders to deliver the best solutions.</p>
-          </motion.div>
-          <motion.div
-            className="flex flex-wrap items-center justify-center gap-8 sm:gap-12"
-            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}
-          >
-            {[
-              { name: "Google", slug: "google" },
-              { name: "Microsoft", slug: "microsoft" },
-              { name: "Amazon", slug: "amazonaws" },
-              { name: "GitHub", slug: "github" },
-            ].map((partner) => (
-              <div
-                key={partner.slug}
-                className="flex items-center justify-center w-24 h-16 sm:w-28 sm:h-20 rounded-xl border border-border bg-background p-3 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300"
-              >
-                <img
-                  src={`https://cdn.simpleicons.org/${partner.slug}`}
-                  alt={partner.name}
-                  className="max-w-full max-h-full object-contain dark:invert"
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </motion.div>
+    <motion.div
+      className="text-center mb-10"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      variants={fadeUp}
+      custom={0}
+    >
+      <h2 className="text-3xl sm:text-4xl font-heading font-bold mb-4">
+        Our Trusted Partners
+      </h2>
+      <p className="text-muted-foreground max-w-xl mx-auto">
+        We collaborate with industry leaders to deliver the best solutions.
+      </p>
+    </motion.div>
+
+    <motion.div
+      className="flex flex-wrap items-center justify-center gap-8 sm:gap-12"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      variants={fadeUp}
+      custom={1}
+    >
+      {[
+        {
+          name: "AG Healthy Foods",
+          logo: "/clients/AG Healthy Food.png",
+        },
+        {
+          name: "JM Consultancy",
+          logo: "/clients/jmlogo.png",
+        },
+        {
+          name: "Krishna Digital World",
+          logo: "/clients/logokrishna.PNG",
+        },
+        {
+          name: "Lumina Trust",
+          logo: "/clients/lumina_trust_logo_hd_transparent.png",
+        },
+      ].map((partner) => (
+        <div
+          key={partner.name}
+          className="flex items-center justify-center w-28 h-20 sm:w-32 sm:h-24 rounded-xl border border-border bg-background p-4 grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300"
+        >
+          <img
+            src={partner.logo}
+            alt={partner.name}
+            className="max-w-full max-h-full object-contain"
+            loading="lazy"
+          />
         </div>
-      </section>
+      ))}
+    </motion.div>
 
-      {/* Why Choose Us */}
-      <section className="section-padding relative z-10">
-        <div className="container-max">
-          <motion.div className="text-center mb-16" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <h2 className="text-3xl sm:text-4xl font-heading font-bold mb-4">Why Choose InfyGrid</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">We combine innovation with reliability to deliver exceptional results.</p>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {whyChoose.map((item, i) => (
-              <motion.div key={item.title} className="text-center group" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i}>
-                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 shadow-sm shadow-black/5 dark:shadow-white/5`}>
-                  <item.icon className={`w-7 h-7 ${item.iconColor}`} />
-                </div>
-                <h3 className="font-heading font-semibold text-foreground mb-2">{item.title}</h3>
-                <p className="text-sm text-muted-foreground">{item.desc}</p>
-              </motion.div>
-            ))}
+  </div>
+</section>
+
+   {/* Why Choose Us */}
+<section className="section-padding relative z-10">
+  <div className="container-max">
+
+    <motion.div
+      className="text-center mb-20"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      variants={fadeUp}
+      custom={0}
+    >
+      <h2 className="text-3xl sm:text-4xl font-heading font-bold mb-4">
+        Why Choose <span className="gradient-text">InfyGrid</span>
+      </h2>
+
+      <p className="text-muted-foreground max-w-xl mx-auto">
+        We combine innovation, performance, and reliability to build
+        digital solutions that truly scale your business.
+      </p>
+    </motion.div>
+
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      {whyChoose.map((item, i) => (
+        <motion.div
+          key={item.title}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeUp}
+          custom={i}
+          className="group relative"
+        >
+
+          <div className="relative rounded-2xl border border-border/50 bg-card/40 backdrop-blur-xl p-8 text-center transition-all duration-300 hover:-translate-y-2 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10">
+
+            {/* Icon */}
+            <div
+              className={`w-16 h-16 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center mx-auto mb-6 transition-transform duration-300 group-hover:scale-110`}
+            >
+              <item.icon className={`w-7 h-7 ${item.iconColor}`} />
+            </div>
+
+            {/* Title */}
+            <h3 className="font-heading font-semibold text-lg text-foreground mb-2">
+              {item.title}
+            </h3>
+
+            {/* Description */}
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {item.desc}
+            </p>
+
           </div>
-        </div>
-      </section>
+
+        </motion.div>
+      ))}
+
+    </div>
+
+  </div>
+</section>
 
       {/* Tech Stack with IconCloud */}
       <section className="section-padding bg-card/50 relative z-10">
@@ -248,69 +339,197 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Process */}
-      <section className="section-padding relative z-10">
-        <div className="container-max px-4 sm:px-6 lg:px-8">
-          <motion.div className="text-center mb-16" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <h2 className="text-3xl sm:text-4xl font-heading font-bold mb-4">Our Process</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">A streamlined approach to delivering your digital vision.</p>
-          </motion.div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-            <div className="hidden lg:block absolute top-[40px] left-[10%] right-[10%] h-[2px] bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
+{/* Process */}
+<section className="section-padding relative z-10">
+  <div className="container-max px-4 sm:px-6 lg:px-8">
 
-            {processSteps.map((step, i) => (
-              <motion.div key={step.num} className="p-8 lg:p-10 group relative bg-card/40 rounded-2xl border border-border/50 hover:border-primary/20 transition-colors" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i}>
-                <div className="text-5xl lg:text-7xl font-heading font-bold text-primary/10 mb-4 leading-none group-hover:text-primary/20 transition-colors">{step.num}</div>
-                <h3 className="font-heading font-semibold text-foreground text-xl lg:text-2xl mb-2 relative z-10">{step.title}</h3>
-                <p className="text-sm lg:text-base text-muted-foreground relative z-10">{step.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+    <motion.div
+      className="text-center mb-20"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      variants={fadeUp}
+      custom={0}
+    >
+      <h2 className="text-3xl sm:text-4xl font-heading font-bold mb-4">
+        Our <span className="gradient-text">Process</span>
+      </h2>
 
-      {/* Projects */}
-      <section className="section-padding bg-card/50 relative z-10">
-        <div className="container-max">
-          <motion.div className="text-center mb-16" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <h2 className="text-3xl sm:text-4xl font-heading font-bold mb-4">Featured Projects</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">Some of our recent work that we're proud of.</p>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {projects.slice(0, 4).map((p, i) => (
-              <motion.div key={p.title} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i}>
-                <div className="relative rounded-[1.25rem] border-[0.75px] border-border p-2">
-                  <GlowingEffect spread={40} glow={true} disabled={false} proximity={64} inactiveZone={0.01} borderWidth={2} />
-                  <div className="relative overflow-hidden rounded-xl border-[0.75px] bg-background">
-                    <div className="w-full h-48 rounded-t-xl bg-gradient-to-br from-primary/20 to-accent/10 flex items-center justify-center">
-                      <span className="font-heading font-bold text-xl text-primary/60">{p.title.split(" ")[0]}</span>
-                    </div>
-                    <div className="p-6">
-                      <span className="inline-block text-xs font-medium text-primary bg-primary/10 rounded-full px-3 py-1 mb-3">{p.industry}</span>
-                      <h3 className="font-heading font-semibold text-foreground mb-2 text-lg">{p.title}</h3>
-                      <p className="text-sm text-muted-foreground line-clamp-2">{p.desc}</p>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-          <div className="text-center mt-10">
-            <Link to="/projects">
-              <GradientButton>View All Projects</GradientButton>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <p className="text-muted-foreground max-w-xl mx-auto">
+        A proven workflow that ensures every project is delivered
+        efficiently with exceptional quality.
+      </p>
+    </motion.div>
 
-      {/* Testimonials */}
-      <div className="relative z-10">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+
+      {/* Timeline line */}
+      <div className="hidden lg:block absolute top-[52px] left-[8%] right-[8%] h-[2px] bg-gradient-to-r from-transparent via-primary/30 to-transparent"/>
+
+      {processSteps.map((step, i) => (
+        <motion.div
+          key={step.num}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeUp}
+          custom={i}
+          className="relative group"
+        >
+
+          <div className="relative rounded-2xl border border-border/40 bg-card/40 backdrop-blur-xl p-8 lg:p-10 transition-all duration-300 hover:border-primary/30 hover:-translate-y-2 hover:shadow-xl hover:shadow-primary/10">
+
+            {/* Step Number */}
+            <div className="absolute -top-6 left-6 w-12 h-12 rounded-full bg-gradient-to-br from-primary to-accent text-white flex items-center justify-center font-bold shadow-lg">
+              {step.num}
+            </div>
+
+            {/* Title */}
+            <h3 className="font-heading font-semibold text-xl lg:text-2xl mt-6 mb-3 text-foreground">
+              {step.title}
+            </h3>
+
+            {/* Description */}
+            <p className="text-sm lg:text-base text-muted-foreground leading-relaxed">
+              {step.desc}
+            </p>
+
+          </div>
+
+        </motion.div>
+      ))}
+
+    </div>
+
+  </div>
+</section>
+
+{/* Projects */}
+<section className="section-padding bg-card/50 relative z-10">
+  <div className="container-max">
+
+    <motion.div
+      className="text-center mb-16"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      variants={fadeUp}
+      custom={0}
+    >
+      <h2 className="text-3xl sm:text-4xl font-heading font-bold mb-4">
+        Featured Projects
+      </h2>
+
+      <p className="text-muted-foreground max-w-xl mx-auto">
+        Some of our recent work that we're proud of.
+      </p>
+    </motion.div>
+
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      {[
+        {
+          title: "AGS Healthy Foods",
+          industry: "Food & Wellness",
+          desc: "E-commerce platform for organic health products.",
+          image: "/projectimg/5.png",
+        },
+        {
+          title: "Sri Krishna Digital World",
+          industry: "Retail & Electronics",
+          desc: "Digital storefront for electronics retailer.",
+          image: "/projectimg/1.png",
+        },
+     {
+          title: "Lumina Trust",
+          industry: "NGO Trust",
+          desc: "Lumina Trust is a non-profit organization dedicated.",
+          image: "/projectimg/9.png",
+        },
+        {
+          title: "Violin Sri Jagan Portfolio",
+          industry: "Arts & Entertainment",
+          desc: "Artist portfolio with media gallery.",
+          image: "/projectimg/3.png",
+        },
+      ].map((p, i) => (
+
+        <motion.div
+          key={p.title}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeUp}
+          custom={i}
+        >
+
+          <div className="relative rounded-[1.25rem] border-[0.75px] border-border p-2 group">
+
+            <GlowingEffect
+              spread={40}
+              glow={true}
+              disabled={false}
+              proximity={64}
+              inactiveZone={0.01}
+              borderWidth={2}
+            />
+
+            <div className="relative overflow-hidden rounded-xl border-[0.75px] bg-background">
+
+              {/* Project Image */}
+              <div className="w-full h-48 overflow-hidden rounded-t-xl">
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  loading="lazy"
+                />
+              </div>
+
+              {/* Project Content */}
+              <div className="p-6">
+
+                <span className="inline-block text-xs font-medium text-primary bg-primary/10 rounded-full px-3 py-1 mb-3">
+                  {p.industry}
+                </span>
+
+                <h3 className="font-heading font-semibold text-foreground mb-2 text-lg">
+                  {p.title}
+                </h3>
+
+                <p className="text-sm text-muted-foreground line-clamp-2">
+                  {p.desc}
+                </p>
+
+              </div>
+
+            </div>
+          </div>
+
+        </motion.div>
+
+      ))}
+
+    </div>
+
+    <div className="text-center mt-10">
+      <Link to="/projects">
+        <GradientButton>View All Projects</GradientButton>
+      </Link>
+    </div>
+
+  </div>
+</section>
+    {/* Testimonials */}
+    <section className="section-padding relative z-10">
+      <div className="container-max">
         <TestimonialCarousel
           title="What Our Clients Say"
           description="Trusted by businesses across India and beyond"
           testimonials={testimonials}
         />
       </div>
+</section>
 
       {/* FAQ */}
       <section className="section-padding relative z-10">
@@ -340,20 +559,20 @@ export default function Index() {
             <p className="text-muted-foreground max-w-xl mx-auto">A glimpse of our creative work and technology expertise.</p>
           </motion.div>
           <ThreeDMarquee
-            images={[
-              "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=400&h=400",
-              "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&q=80&w=400&h=400",
-              "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=400&h=400",
-              "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=400&h=400",
-              "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&q=80&w=400&h=400",
-              "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80&w=400&h=400",
-              "https://images.unsplash.com/photo-1614850523296-d8c1af93d400?auto=format&fit=crop&q=80&w=400&h=400",
-              "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&q=80&w=400&h=400",
-              "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=400&h=400",
-              "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&q=80&w=400&h=400",
-              "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=400&h=400",
-              "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=400&h=400",
-            ]}
+           images={[
+                  "/Imps/img1.jpg",
+                  "/Imps/img2.jpg",
+                  "/Imps/img3.jpg",
+                  "/Imps/img4.jpg",
+                  "/Imps/img5.jpg",
+                  "/Imps/img6.jpg",
+                  "/Imps/img7.jpg",
+                  "/Imps/img8.jpg",
+                  "/Imps/img9.jpg",
+                  "/Imps/img10.jpg",
+                  "/Imps/img11.jpg",
+                  "/Imps/img12.png",
+                  ]}
           />
         </div>
       </section>

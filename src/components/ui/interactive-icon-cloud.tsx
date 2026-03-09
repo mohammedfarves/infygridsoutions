@@ -1,9 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 
 const ICON_SLUGS = [
-  "typescript", "javascript", "react", "html5", "css3", "nodedotjs",
-  "nextdotjs", "postgresql", "firebase", "docker", "git", "github",
-  "figma", "tailwindcss", "python", "flutter", "amazonaws", "mongodb",
+  "typescript",
+  "javascript",
+  "react",
+  "html5",
+  "css3",
+  "nodedotjs",
+  "nextdotjs",
+  "postgresql",
+  "firebase",
+  "docker",
+  "git",
+  "github",
+  "figma",
+  "tailwindcss",
+  "python",
+  "flutter",
+  "mysql",
+  "mongodb",
 ];
 
 function getSimpleIconUrl(slug: string) {
@@ -87,13 +102,17 @@ export function IconCloud({ iconSlugs }: DynamicCloudProps) {
           className="absolute transition-none"
           style={{ willChange: "transform, opacity" }}
         >
-          <img
-            src={getSimpleIconUrl(icon.slug)}
-            alt={icon.slug}
-            className="w-10 h-10"
-            loading="lazy"
-            draggable={false}
-          />
+                  <img
+          src={getSimpleIconUrl(icon.slug)}
+          alt={icon.slug}
+          className="w-10 h-10 opacity-80 hover:opacity-100 transition"
+          loading="lazy"
+          draggable={false}
+          onError={(e) => {
+            (e.target as HTMLImageElement).src =
+              "https://cdn.simpleicons.org/code/ffffff";
+          }}
+        />
         </div>
       ))}
     </div>

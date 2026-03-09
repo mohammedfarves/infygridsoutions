@@ -9,57 +9,77 @@ const fadeUp = {
 };
 
 const projectsData: Record<string, {
-    title: string; industry: string; desc: string;
-    tech: string[]; results: string; image: string;
+    title: string;
+    industry: string;
+    desc: string;
+    tech: string[];
+    results: string;
+    image: string;
 }> = {
+
     "ags-healthy-foods": {
         title: "AGS Healthy Foods",
         industry: "Food & Wellness",
         desc: "E-commerce platform for organic health products with integrated payment and delivery tracking.",
         tech: ["React", "Node.js", "MongoDB", "Stripe"],
         results: "200% increase in online sales within 3 months.",
-        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+        image: "/projectimg/5.png",
     },
+
     "sri-krishna-digital-world": {
         title: "Sri Krishna Digital World",
         industry: "Retail & Electronics",
         desc: "Digital storefront with product catalog, online ordering, and inventory management system.",
         tech: ["Next.js", "PostgreSQL", "AWS"],
         results: "Streamlined operations and 150+ daily orders processed.",
-        image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=80",
+        image: "/projectimg/1.png",
     },
+
     "bset-trust-organization": {
         title: "BSET Trust Organization",
         industry: "Non-Profit",
         desc: "Trust management platform with donation tracking, event management, and volunteer coordination.",
         tech: ["React", "Firebase", "Tailwind CSS"],
         results: "3x increase in online donations and volunteer sign-ups.",
-        image: "https://images.unsplash.com/photo-1531973576160-7125cd663d86?w=800&q=80",
+        image: "/projectimg/13.png",
     },
+
     "violin-sri-jagan-portfolio": {
         title: "Violin Sri Jagan Portfolio",
         industry: "Arts & Entertainment",
-        desc: "Artist portfolio website with media gallery, event bookings, and music streaming integration.",
+        desc: "Artist portfolio website with media gallery and event bookings.",
         tech: ["React", "Node.js", "AWS S3"],
         results: "Professional online presence reaching global audience.",
-        image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80",
+        image: "/projectimg/3.png",
     },
+
     "ebat-ai-drone-technology": {
         title: "EBAT AI Drone Technology",
         industry: "Technology & AI",
-        desc: "AI-powered drone management system with real-time monitoring, analytics, and automated reporting.",
+        desc: "AI-powered drone management system with real-time monitoring and analytics.",
         tech: ["Python", "React", "TensorFlow", "AWS"],
         results: "Automated 80% of manual drone monitoring tasks.",
-        image: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=800&q=80",
+        image: "/projectimg/7.png",
     },
+
     "cyberguard-security-suite": {
-        title: "CyberGuard Security Suite",
+        title: "Lumina Trust",
         industry: "Cybersecurity",
-        desc: "Enterprise security monitoring dashboard with threat detection, incident response, and compliance tracking.",
+        desc: "Enterprise security monitoring dashboard with threat detection and incident response.",
         tech: ["React", "Node.js", "Docker", "PostgreSQL"],
         results: "Real-time threat detection with 99.9% uptime.",
-        image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80",
+        image: "/projectimg/9.png",
     },
+
+    "infygrid-solutions-platform": {
+        title: "InfyGrid Solutions Platform",
+        industry: "Software Development",
+        desc: "Corporate website and digital solutions platform showcasing services and projects.",
+        tech: ["React", "Tailwind", "Framer Motion"],
+        results: "Professional brand presence and lead generation.",
+        image: "/projectimg/12.png",
+    }
+
 };
 
 export default function ProjectDetail() {
